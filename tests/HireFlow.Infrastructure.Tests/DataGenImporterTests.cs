@@ -1,4 +1,4 @@
-using HireFlow.DataGen.Importers;
+using HireFlow.Infrastructure.Importers;
 
 namespace HireFlow.Infrastructure.Tests;
 

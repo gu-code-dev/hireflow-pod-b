@@ -150,8 +150,7 @@ public class SyntheticDataGenerator
                     !profile.PrefersRemote || opening.IsRemote;
 
                 bool accepted =
-                    roleMatch && locationMatch &&
-                    skillMatch && stipendMatch && remoteMatch;
+                     roleMatch && (locationMatch || skillMatch || stipendMatch || remoteMatch);
 
                 feedback.Add(new StudentFeedback
                 {

@@ -2,9 +2,9 @@ using System.Text.Json;
 
 using HireFlow.DataGen.Configuration;
 using HireFlow.DataGen.Generators;
-using HireFlow.DataGen.Importers;
 using HireFlow.Domain.Jobs;
 using HireFlow.Domain.Skills;
+using HireFlow.Infrastructure.Importers;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
