@@ -1,4 +1,5 @@
 using System.Text.Json;
+
 using HireFlow.Domain.Jobs;
 
 namespace HireFlow.DataGen.Importers;

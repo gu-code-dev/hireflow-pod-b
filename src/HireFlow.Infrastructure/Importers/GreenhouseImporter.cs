@@ -1,4 +1,5 @@
 using System.Text.Json;
+
 using HireFlow.Domain.Jobs;
 using HireFlow.Infrastructure.Skills;
 
@@ -8,11 +9,11 @@ public class GreenhouseImporter
 {
     public List<JobOpening> Import(string filePath)
     {
-       var skillsPath = Path.GetFullPath(
-    Path.Combine(
-        AppContext.BaseDirectory,
-        "..", "..", "..", "..", "..",
-        "data", "skills.csv"));
+        var skillsPath = Path.GetFullPath(
+     Path.Combine(
+         AppContext.BaseDirectory,
+         "..", "..", "..", "..", "..",
+         "data", "skills.csv"));
 
         var skillExtractor = new SkillExtractor(skillsPath);
 

@@ -1,11 +1,13 @@
 using System.Text.Json;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Options;
-using HireFlow.Domain.Skills;
+
 using HireFlow.DataGen.Configuration;
 using HireFlow.DataGen.Generators;
 using HireFlow.DataGen.Importers;
 using HireFlow.Domain.Jobs;
+using HireFlow.Domain.Skills;
+
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
@@ -33,8 +35,8 @@ switch (command)
         return GenerateData(args, options);
 
     case "import":
-    return ImportData(args);
-    
+        return ImportData(args);
+
     default:
         Console.WriteLine($"Unknown command: {command}");
         ShowHelp();
@@ -50,7 +52,7 @@ static void ShowHelp()
     Console.WriteLine("  skills   Test skill normalization");
     Console.WriteLine("  generate --seed 42 --out data/generated");
     Console.WriteLine("  import --source greenhouse --file data/sample-feeds/greenhouse.json --out data/imported");
-Console.WriteLine("  import --source lever --file data/sample-feeds/lever.json --out data/imported");
+    Console.WriteLine("  import --source lever --file data/sample-feeds/lever.json --out data/imported");
 }
 
 static int GenerateData(
@@ -182,22 +184,22 @@ static int ImportData(string[] args)
             return 1;
         }
 
-List<JobOpening> openings;
+        List<JobOpening> openings;
 
-switch (source)
-{
-    case "greenhouse":
-        openings = new GreenhouseImporter().Import(fullFilePath);
-        break;
+        switch (source)
+        {
+            case "greenhouse":
+                openings = new GreenhouseImporter().Import(fullFilePath);
+                break;
 
-    case "lever":
-        openings = new LeverImporter().Import(fullFilePath);
-        break;
+            case "lever":
+                openings = new LeverImporter().Import(fullFilePath);
+                break;
 
-    default:
-        Console.WriteLine("Supported sources: greenhouse, lever.");
-        return 1;
-}
+            default:
+                Console.WriteLine("Supported sources: greenhouse, lever.");
+                return 1;
+        }
 
         var fullOutputPath = Path.GetFullPath(outputPath);
         Directory.CreateDirectory(fullOutputPath);
