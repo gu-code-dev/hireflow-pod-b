@@ -1,6 +1,5 @@
-using HireFlow.Domain.Events;
-
 using HireFlow.Domain.Enums;
+using HireFlow.Domain.Events;
 using HireFlow.Domain.Exceptions;
 
 namespace HireFlow.Domain.Entities;
@@ -68,17 +67,17 @@ public sealed class Application
             );
         }
 
-        
+
 
         var previousStatus = Status;
         Status = newStatus;
         UpdatedAt = DateTime.UtcNow;
 
-       DomainEvents.Add(new ApplicationMoved(
-       Id,
-       previousStatus,
-       newStatus,
-       UpdatedAt
-       ));
+        DomainEvents.Add(new ApplicationMoved(
+        Id,
+        previousStatus,
+        newStatus,
+        UpdatedAt
+        ));
     }
 }
