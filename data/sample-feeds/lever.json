@@ -1,0 +1,42 @@
+
+[
+  {
+    "id": "lever-201",
+    "text": "Backend Developer",
+    "categories": {
+      "location": "Noida, India",
+      "commitment": "Full-time",
+      "team": "Engineering",
+      "department": "Backend"
+    },
+    "hostedUrl": "https://example.com/jobs/lever-201",
+    "descriptionPlain": "Develop backend APIs using C#, .NET and SQL.",
+    "workplaceType": "hybrid"
+  },
+  {
+    "id": "lever-202",
+    "text": "React Developer Intern",
+    "categories": {
+      "location": "Bangalore, India",
+      "commitment": "Internship",
+      "team": "Frontend",
+      "department": "Engineering"
+    },
+    "hostedUrl": "https://example.com/jobs/lever-202",
+    "descriptionPlain": "Create responsive web applications using React and JavaScript.",
+    "workplaceType": "onsite"
+  },
+  {
+    "id": "lever-203",
+    "text": "AI Engineer",
+    "categories": {
+      "location": "Remote",
+      "commitment": "Full-time",
+      "team": "Artificial Intelligence",
+      "department": "Data"
+    },
+    "hostedUrl": "https://example.com/jobs/lever-203",
+    "descriptionPlain": "Build machine learning solutions using Python and SQL.",
+    "workplaceType": "remote"
+  }
+]

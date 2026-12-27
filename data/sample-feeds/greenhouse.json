@@ -1,0 +1,65 @@
+
+{
+  "jobs": [
+    {
+      "id": 101,
+      "title": "Junior Software Engineer",
+      "location": {
+        "name": "Noida, India"
+      },
+      "absolute_url": "https://example.com/jobs/101",
+      "content": "Develop and maintain backend applications using C# and .NET.",
+      "updated_at": "2026-12-20T10:00:00Z",
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "offices": [
+        {
+          "name": "Noida"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "title": "Frontend Developer Intern",
+      "location": {
+        "name": "Bangalore, India"
+      },
+      "absolute_url": "https://example.com/jobs/102",
+      "content": "Build user interfaces using JavaScript and React.",
+      "updated_at": "2026-12-21T10:00:00Z",
+      "departments": [
+        {
+          "name": "Frontend Engineering"
+        }
+      ],
+      "offices": [
+        {
+          "name": "Bangalore"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "title": "Data Analyst",
+      "location": {
+        "name": "Remote"
+      },
+      "absolute_url": "https://example.com/jobs/103",
+      "content": "Analyze datasets using Python, SQL and machine learning.",
+      "updated_at": "2026-12-22T10:00:00Z",
+      "departments": [
+        {
+          "name": "Data"
+        }
+      ],
+      "offices": []
+    }
+  ],
+  "meta": {
+    "source": "Greenhouse",
+    "total": 3
+  }
+}
