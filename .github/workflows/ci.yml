@@ -24,10 +24,70 @@ jobs:
       - run: dotnet format --verify-no-changes --no-restore
       - name: Test with coverage (Testcontainers uses the runner's Docker)
         run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage" --logger trx --results-directory TestResults
+
+      - name: Publish test results summary
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import xml.etree.ElementTree as ET
+
+          files = glob.glob("TestResults/**/*.trx", recursive=True)
+
+          summary = [
+              "## Backend Test Results",
+              "",
+              "| Test project (TRX file) | Total | Passed | Failed |",
+              "|---|---:|---:|---:|"
+          ]
+
+          grand_total = 0
+          grand_passed = 0
+          grand_failed = 0
+
+          for file in files:
+              root = ET.parse(file).getroot()
+
+              counters = next(
+                  (element for element in root.iter()
+                   if element.tag.endswith("Counters")),
+                  None
+              )
+
+              if counters is None:
+                  continue
+
+              total = int(counters.attrib.get("total", 0))
+              passed = int(counters.attrib.get("passed", 0))
+              failed = int(counters.attrib.get("failed", 0))
+
+              grand_total += total
+              grand_passed += passed
+              grand_failed += failed
+
+              summary.append(
+                  f"| {file} | {total} | {passed} | {failed} |"
+              )
+          if grand_total == 0:
+              summary.append("| No test results found | 0 | 0 | 0 |")
+
+          summary.extend([
+              "",
+              f"**Overall Total:** {grand_total}",
+              f"**Passed:** {grand_passed}",
+              f"**Failed:** {grand_failed}",
+              ""
+          ])
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              output.write("\n".join(summary))
+          PY
+
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: test-results, path: TestResults }
-
+        with: { name: test-results, path: TestResults}
   frontend:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web/hireflow-web } }
