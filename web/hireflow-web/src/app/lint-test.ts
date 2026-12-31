@@ -1,1 +1,1 @@
-const intentionallyUnused: number = ;
+const intentionallyUnused: number = 123;
